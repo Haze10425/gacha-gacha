@@ -1,19 +1,55 @@
-import { Link } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
+import { cx } from "@/lib/cx.js";
+import { WRAP } from "@/lib/ui.js";
+import { NAV } from "@/data/mock.js";
+import Button from "./Button.jsx";
 
-function Header() {
+export default function Header({ guest }) {
   return (
-    <header className="border-b">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4">
-        <Link to="/" className="text-xl font-bold">
+    <header className="sticky top-0 z-20 border-b-[3px] border-ink bg-bg">
+      <div className={cx(WRAP, "flex h-[62px] items-center gap-3")}>
+        <Link
+          to="/"
+          className="mr-auto flex items-center gap-2 text-2xl font-black no-underline"
+        >
+          <i className="size-[26px] rounded-full border-[3px] border-ink bg-[linear-gradient(90deg,var(--color-pink)_50%,var(--color-mint)_50%)]" />
           Gacha Gacha
         </Link>
-
-        <nav className="flex gap-5">
-          <Link to="/">Home</Link>
+        <nav
+          aria-label="주요 메뉴"
+          className="mr-4 hidden gap-6 self-stretch md:flex"
+        >
+          {NAV.map((n) => (
+            <NavLink
+              key={n.to}
+              to={n.to}
+              end
+              className={({ isActive }) =>
+                cx(
+                  "-mb-[3px] flex items-center border-b-[5px] pt-[3px] text-[17px] no-underline",
+                  isActive ? "border-pink font-bold" : "border-transparent"
+                )
+              }
+            >
+              {n.label}
+            </NavLink>
+          ))}
         </nav>
+        <div className="flex items-center gap-3">
+          {guest ? (
+            <>
+              <Button to="/login" size="sm">
+                로그인
+              </Button>
+              <Button to="/signup" size="sm" variant="pink">
+                회원가입
+              </Button>
+            </>
+          ) : (
+            <></>
+          )}
+        </div>
       </div>
     </header>
   );
 }
-
-export default Header;

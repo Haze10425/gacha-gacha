@@ -1,38 +1,29 @@
-function Button({
-  children,
-  variant = "primary",
-  size = "md",
-  disabled = false,
-  onClick,
-  type = "button",
-  className = "",
-}) {
-  const baseStyle =
-    "inline-flex items-center justify-center rounded-lg font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50";
+import { Link } from 'react-router-dom';
+import { cx } from '@/lib/cx.js';
 
-  const variants = {
-    primary: "bg-blue-600 text-white hover:bg-blue-700",
-    secondary: "bg-gray-200 text-gray-800 hover:bg-gray-300",
-    outline: "border border-gray-300 text-gray-700 hover:bg-gray-100",
-    danger: "bg-red-500 text-white hover:bg-red-600",
-  };
+const BASE =
+  'inline-flex flex-col items-center justify-center border-[3px] border-ink font-bold no-underline cursor-pointer transition duration-75 ' +
+  'enabled:hover:-translate-y-0.5 enabled:hover:shadow-hard-lg enabled:active:translate-y-[3px] enabled:active:shadow-none ' +
+  'disabled:cursor-not-allowed disabled:opacity-45 ' +
+  'focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-pink/55';
 
-  const sizes = {
-    sm: "px-3 py-1.5 text-sm",
-    md: "px-4 py-2 text-base",
-    lg: "px-6 py-3 text-lg",
-  };
+const VARIANTS = {
+  default: 'bg-white text-ink',
+  pink: 'bg-pink text-white',
+  mint: 'bg-mint text-ink',
+  gold: 'bg-gold text-ink',
+  lilac: 'bg-lilac text-ink',
+};
+const SIZES = {
+  sm: 'rounded-full px-3.5 py-1 text-sm shadow-hard-sm',
+  md: 'rounded-2xl px-4 py-2.5 shadow-hard',
+  lg: 'w-full rounded-2xl px-4 py-3.5 text-lg shadow-hard',
+  xl: 'rounded-2xl px-3 py-3.5 text-xl font-extrabold shadow-hard',
+};
 
-  return (
-    <button
-      type={type}
-      disabled={disabled}
-      onClick={onClick}
-      className={`${baseStyle} ${variants[variant]} ${sizes[size]} ${className}`}
-    >
-      {children}
-    </button>
-  );
+// variant: default | pink | mint | gold | lilac     size: sm | md | lg | xl
+export default function Button({ variant = 'default', size = 'md', block = false, to, className, children, ...rest }) {
+  const cls = cx(BASE, VARIANTS[variant], SIZES[block ? 'lg' : size], className);
+  if (to) return <Link to={to} className={cls} {...rest}>{children}</Link>;
+  return <button type="button" className={cls} {...rest}>{children}</button>;
 }
-
-export default Button;
