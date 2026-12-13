@@ -10,7 +10,13 @@
   --color-gold: #ffd25e;
   --color-muted: #5d5a80;
   --font-sans: "Pretendard Variable", Pretendard, -apple-system, "Segoe UI", "Noto Sans KR", sans-serif;
+
+  /* 하드 섀도 → shadow-hard, shadow-hard-sm, shadow-hard-lg */
+  --shadow-hard-sm: 0 3px 0 var(--color-ink);
+  --shadow-hard: 0 4px 0 var(--color-ink);
+  --shadow-hard-lg: 0 6px 0 var(--color-ink);
 }
+
 
 @utility shadow-hard    { box-shadow: 0 4px 0 var(--color-ink); }
 @utility shadow-hard-lg { box-shadow: 0 6px 0 var(--color-ink); }

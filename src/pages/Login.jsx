@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { H1 } from '@/lib/ui.js';
 import { Button, Panel, Field, Checkbox} from '@/components';
 
-export default function LoginPage() {
+export default function Login() {
   const navigate = useNavigate();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
