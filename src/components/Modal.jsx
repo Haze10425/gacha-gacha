@@ -1,31 +1,36 @@
-function Modal({
-  isOpen,
-  onClose,
-  title,
-  children,
-}) {
+import { useEffect } from "react";
+import { createPortal } from "react-dom";
+
+function Modal({ isOpen, onClose, title, footer, children }) {
+  useEffect(() => {
+    if (!isOpen) return undefined;
+    const onKey = (e) => e.key === "Escape" && onClose();
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [isOpen, onClose]);
+
   if (!isOpen) return null;
 
-  return (
+  return createPortal(
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
+      className="fixed inset-0 z-100 grid place-items-center bg-ink/80 p-4"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-md rounded-xl bg-white p-6 shadow-xl"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modal-title"
         onClick={(e) => e.stopPropagation()}
+        className="max-h-full w-[min(700px,100%)] overflow-auto rounded-[26px] border-[3px] border-ink bg-bg p-5 text-center shadow-[0_8px_0_rgba(0,0,0,.25)] md:p-7"
       >
-        <div className="mb-4 flex items-center justify-between">
-          <h2 className="text-lg font-bold">{title}</h2>
-
-          <button onClick={onClose} aria-label="모달 닫기">
-            ✕
-          </button>
-        </div>
-
-        {children}
+        <h2 id="modal-title" className="mb-4 text-3xl font-extrabold">
+          {title}
+        </h2>
+        <div>{children}</div>
+        {footer && <div className="mt-5 flex justify-center gap-3">{footer}</div>}
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }
 
