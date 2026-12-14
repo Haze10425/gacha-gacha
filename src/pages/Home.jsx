@@ -12,15 +12,32 @@ import {
   CapsuleCard,
   RateRow,
   ItemImage,
-  CapsuleRegister
+  CapsuleRegister,
 } from "@/components";
 
-const RECENT_BG = { SSR: "bg-gold", SR: "bg-lilac", R: "bg-mint", N: "bg-white" };
+const RECENT_BG = {
+  SSR: "bg-gold",
+  SR: "bg-lilac",
+  R: "bg-mint",
+  N: "bg-white",
+};
 
 export default function GachaPage() {
-  const { items, recent, pity, setPity, commitPull, addItem, updateItem, removeItem } = useGame();
+  const {
+    items,
+    recent,
+    pity,
+    setPity,
+    commitPull,
+    addItem,
+    updateItem,
+    removeItem,
+  } = useGame();
   const [result, setResult] = useState(null);
   const [shaking, setShaking] = useState(false);
+  const topGrade = result?.list.some((r) => r.grade === "SSR")
+  ? "SSR 획득!"
+  : "결과";
 
   const handlePull = (count) => {
     if (shaking) return;
@@ -98,7 +115,9 @@ export default function GachaPage() {
               {recent.map((it, i) => (
                 <li
                   key={i}
-                  className={`grid aspect-square place-items-center rounded-[14px] border-[3px] border-ink ${RECENT_BG[it.grade]}`}
+                  className={`grid aspect-square place-items-center rounded-[14px] border-[3px] border-ink ${
+                    RECENT_BG[it.grade]
+                  }`}
                 >
                   <ItemImage item={it} size={40} />
                 </li>
@@ -110,13 +129,35 @@ export default function GachaPage() {
         </Panel>
       </section>
 
-      <CapsuleRegister items={items} onAdd={addItem} onUpdate={updateItem} onRemove={removeItem} />
+      <CapsuleRegister
+        items={items}
+        onAdd={addItem}
+        onUpdate={updateItem}
+        onRemove={removeItem}
+      />
 
       <Modal
         isOpen={!!result}
         onClose={() => setResult(null)}
-        title={`${result?.count}회 뽑기 결과`}
-        footer={<Button onClick={() => setResult(null)}>확인</Button>}
+        title={
+          <>
+            <Tag tone="gold">{topGrade}</Tag> {result?.count}회 뽑기 결과
+          </>
+        }
+        footer={
+          <>
+            <Button onClick={() => setResult(null)}>확인</Button>
+            <Button
+              variant="pink"
+              onClick={() => {
+                setResult(null);
+                handlePull(result.count);
+              }}
+            >
+              한 번 더 뽑기
+            </Button>
+          </>
+        }
       >
         <ul className="grid grid-cols-3 gap-3 md:grid-cols-5">
           {result?.list.map((it, i) => (
