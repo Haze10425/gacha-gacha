@@ -12,12 +12,13 @@ import {
   CapsuleCard,
   RateRow,
   ItemImage,
+  CapsuleRegister
 } from "@/components";
 
 const RECENT_BG = { SSR: "bg-gold", SR: "bg-lilac", R: "bg-mint", N: "bg-white" };
 
 export default function GachaPage() {
-  const { items, recent, pity, setPity, commitPull } = useGame();
+  const { items, recent, pity, setPity, commitPull, addItem, updateItem, removeItem } = useGame();
   const [result, setResult] = useState(null);
   const [shaking, setShaking] = useState(false);
 
@@ -109,9 +110,7 @@ export default function GachaPage() {
         </Panel>
       </section>
 
-      <Panel title="캡슐 등록" className="mt-8 min-h-48">
-        {/* TODO: 캡슐 목록과 추가 폼 */}
-      </Panel>
+      <CapsuleRegister items={items} onAdd={addItem} onUpdate={updateItem} onRemove={removeItem} />
 
       <Modal
         isOpen={!!result}
