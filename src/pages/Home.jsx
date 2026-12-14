@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { RATES, PITY_MAX } from "@/data/mock.js";
+import { GRADES, RATES, PITY_MAX } from "@/data/mock.js";
 import { pullMany } from "@/lib/gacha.js";
 import { useGame } from "@/store.jsx";
 import {
@@ -10,6 +10,7 @@ import {
   Modal,
   GachaMachine,
   CapsuleCard,
+  RateRow,
 } from "@/components";
 
 export default function GachaPage() {
@@ -73,7 +74,19 @@ export default function GachaPage() {
 
       <section className="grid gap-7 md:grid-cols-2">
         <Panel title="뽑기 확률" className="min-h-48">
-          {/* TODO: 등급별 확률 목록 */}
+          <ul>
+            {GRADES.map((g) => (
+              <RateRow
+                key={g}
+                grade={g}
+                text={items
+                  .filter((i) => i.grade === g)
+                  .map((i) => i.name)
+                  .join(", ")}
+                value={`${RATES[g]}%`}
+              />
+            ))}
+          </ul>
         </Panel>
         <Panel title="최근 뽑은 캡슐" className="min-h-48">
           {/* TODO: 최근 뽑은 캡슐 목록 */}
