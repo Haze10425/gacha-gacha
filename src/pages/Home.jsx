@@ -11,10 +11,13 @@ import {
   GachaMachine,
   CapsuleCard,
   RateRow,
+  ItemImage,
 } from "@/components";
 
+const RECENT_BG = { SSR: "bg-gold", SR: "bg-lilac", R: "bg-mint", N: "bg-white" };
+
 export default function GachaPage() {
-  const { items, pity, setPity, commitPull } = useGame();
+  const { items, recent, pity, setPity, commitPull } = useGame();
   const [result, setResult] = useState(null);
   const [shaking, setShaking] = useState(false);
 
@@ -89,7 +92,20 @@ export default function GachaPage() {
           </ul>
         </Panel>
         <Panel title="최근 뽑은 캡슐" className="min-h-48">
-          {/* TODO: 최근 뽑은 캡슐 목록 */}
+          {recent.length ? (
+            <ul className="grid grid-cols-4 gap-2 sm:grid-cols-8">
+              {recent.map((it, i) => (
+                <li
+                  key={i}
+                  className={`grid aspect-square place-items-center rounded-[14px] border-[3px] border-ink ${RECENT_BG[it.grade]}`}
+                >
+                  <ItemImage item={it} size={40} />
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="text-muted">아직 뽑은 캡슐이 없어요.</p>
+          )}
         </Panel>
       </section>
 
