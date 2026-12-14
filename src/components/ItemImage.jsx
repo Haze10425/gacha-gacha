@@ -1,6 +1,15 @@
-import CapsuleChar from './CapsuleChar.jsx';
-// 등록한 사진이 있으면 사진, 없으면 기본 캐릭터
+import CapsuleChar from "./CapsuleChar.jsx";
+
 export default function ItemImage({ item, size = 64 }) {
-  if (item.image) return <img className="rounded-xl object-cover" src={item.image} alt="" width={size} height={size} />;
+  if (item.image) {
+    return (
+      <img
+        src={item.image}
+        alt=""
+        style={{ width: size, height: size }}
+        className="flex-none rounded-xl object-cover"
+      />
+    );
+  }
   return <CapsuleChar kind={item.kind} size={size} />;
 }

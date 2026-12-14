@@ -14,6 +14,5 @@ export const INITIAL_ITEMS = [
 ];
 export const INITIAL_OWNED = { dragon: 1, rabbit: 2, cat: 3, bear: 4, acorn: 6, candy: 2 };
 export const NAV = [
-  { to: '/', label: '뽑기' },
-  { to: '/inventory', label: '보관함' },
+  { to: '/', label: '뽑기' }
 ];
